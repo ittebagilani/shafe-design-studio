@@ -7,7 +7,7 @@ const core = [
   {
     no: "01",
     name: "Custom Home Design",
-    copy: "Bespoke, personalised architecture tailored to your vision and the way you live — turning raw space into a home that lasts.",
+    copy: "Custom home design tailored to how you live.",
   },
   {
     no: "02",

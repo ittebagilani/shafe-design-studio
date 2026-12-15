@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 
-const disciplines = ["Interior Design", "Architecture", "Permits & Drawings"];
+const disciplines = ["Interior Design", "Building Designer", "Permits & Drawings"];
 
 const statement =
   "We reimagine the built environment, creating spaces that provoke thought, inspire creativity, and build deep connections between people and their surroundings.";

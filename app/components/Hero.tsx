@@ -45,8 +45,7 @@ export function Hero({ slides }: { slides: Project[] }) {
           literal headline — this is the page's real h1 for crawlers/screen
           readers, visually hidden rather than skipped. */}
       <h1 className="sr-only">
-        SHAFE Design Studio — Interior Design, Architecture &amp; Permit
-        Drawings in Oakville, Ontario
+        SHAFE Design Studio | Oakville Building Designer &amp; Permit Drawings
       </h1>
       <LoadingCurtain ready={imageReady} onOpened={signalHeroLoaded} />
       <div
