@@ -7,14 +7,14 @@ import { BUSINESS, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "./l
 import "./globals.css";
 
 const ebGaramond = EB_Garamond({
-  variable: "--font-display",
+  variable: "--font-display-fallback",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 const spaceGrotesk = Space_Grotesk({
-  variable: "--font-grotesk",
+  variable: "--font-grotesk-fallback",
   subsets: ["latin"],
   display: "swap",
 });

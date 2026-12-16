@@ -16,6 +16,11 @@
   --foreground: var(--ink);
   --spacing: 0.19rem;
 
+  /* Use Bangla MN from the visitor’s device; no font file is served. */
+  --font-brand-body: "Bangla MN", var(--font-grotesk-fallback), Helvetica, Arial, sans-serif;
+  --font-brand-display: "Bangla MN", var(--font-display-fallback), Georgia, serif;
+  --font-brand-mono: "Bangla MN", ui-monospace, Menlo, Consolas, monospace;
+
   /* Nav's rendered height (logo height + py-3*2) — shared by Hero's top
      padding and the scroll-padding-top below so #hash links don't land
      their target underneath the fixed nav. */
@@ -51,14 +56,17 @@ html {
   --radius-2xl: 0.3rem;
   --radius-3xl: 0.45rem;
   --radius-4xl: 0.6rem;
-  --font-display: var(--font-display);
-  --font-grotesk: var(--font-grotesk), Helvetica, Arial, sans-serif;
+  --font-display: var(--font-brand-display);
+  --font-grotesk: var(--font-brand-body);
+  --font-sans: var(--font-brand-body);
+  --font-serif: var(--font-brand-display);
+  --font-mono: var(--font-brand-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-grotesk), Helvetica, Arial, sans-serif;
+  font-family: var(--font-brand-body);
   font-weight: 400;
   letter-spacing: 0em;
   line-height: 1.33;
@@ -76,7 +84,7 @@ h4,
 h5,
 h6,
 .font-display {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-brand-display);
   font-weight: 400;
   letter-spacing: 0em;
   line-height: 1.1;
