@@ -2,12 +2,31 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import { OfficeStory } from "./OfficeStory";
+import { SITE_NAME } from "../lib/site";
+
+const officeTitle = "Office | SHAFE Design Studio";
+const officeDescription =
+  "Visit SHAFE Design Studio’s Oakville office. Our team provides building design, interior design, and permit drawings across the Golden Horseshoe.";
 
 export const metadata: Metadata = {
-  title: "Office",
-  description:
-    "Inside SHAFE Design Studio's Oakville office — a small, founder-led architecture and interior design practice serving the Golden Horseshoe.",
+  title: { absolute: officeTitle },
+  description: officeDescription,
   alternates: { canonical: "/office" },
+  openGraph: {
+    type: "website",
+    url: "/office",
+    siteName: SITE_NAME,
+    title: officeTitle,
+    description: officeDescription,
+    locale: "en_CA",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: SITE_NAME }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: officeTitle,
+    description: officeDescription,
+    images: ["/opengraph-image"],
+  },
 };
 
 const IMG_RE = /\.(jpe?g|png|webp|avif)$/i;

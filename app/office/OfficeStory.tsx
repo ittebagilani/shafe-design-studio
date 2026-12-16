@@ -10,7 +10,7 @@ import {
 } from "motion/react";
 
 const paragraphs = [
-  "This is where SHAFE actually works — a small studio in Oakville where design, architecture, and permit drawings happen at the same table.",
+  "This is our Oakville studio, where we work on building design, interior design, and permit drawings.",
   "Every project starts on paper: sketches, site surveys, and material samples, worked through long before a single wall moves.",
   "We know the municipal process from Oakville to Hamilton, so what leaves this room is built to pass — not just to look good.",
   "A custom home, an addition, a legal basement suite — the same studio carries it end to end, design through permit.",
