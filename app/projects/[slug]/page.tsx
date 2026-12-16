@@ -8,7 +8,7 @@ import { BUSINESS, SITE_NAME, breadcrumbJsonLd } from "../../lib/site";
 
 const oakvilleHomeSlug = "custom-house-oakville-2025";
 const oakvilleHomeDescription =
-  "Explore exterior renderings for a 2025 Oakville custom home, including a rear view and front entrance options.";
+  "Explore exterior renderings for a 2025 Oakville custom home, with views of the rear exterior and covered front entrance.";
 const oakvilleHomeInquiry = `mailto:${BUSINESS.email}?subject=${encodeURIComponent(
   "Oakville custom home inquiry",
 )}&body=${encodeURIComponent("Property address:\nWhat are you planning?\n")}`;
@@ -192,7 +192,7 @@ export default async function ProjectPage({
             <p className="text-xs uppercase tracking-[0.2em] text-umber">Exterior renderings</p>
             <h2 id="oakville-home-overview" className="mt-2 text-2xl text-ink md:text-3xl">A closer look at the exterior</h2>
             <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-umber md:text-lg">
-              The rear view shows the home from the backyard. Two front entrance renderings show how different door options change the look of the entry.
+              The rear view shows the home from the backyard. Two front renderings show the covered entrance straight on and from an angle.
             </p>
             <a href={oakvilleHomeInquiry} className="mt-5 inline-flex min-h-11 items-center rounded border border-umber/40 px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-cream-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-umber">
               Ask about a similar project
