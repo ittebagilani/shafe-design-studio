@@ -4,7 +4,14 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getProject, getProjects } from "../../lib/portfolio";
 import { Reveal } from "../../components/Reveal";
-import { breadcrumbJsonLd } from "../../lib/site";
+import { BUSINESS, SITE_NAME, breadcrumbJsonLd } from "../../lib/site";
+
+const oakvilleHomeSlug = "custom-house-oakville-2025";
+const oakvilleHomeDescription =
+  "Explore exterior renderings for a 2025 Oakville custom home, including a rear view and front entrance options.";
+const oakvilleHomeInquiry = `mailto:${BUSINESS.email}?subject=${encodeURIComponent(
+  "Oakville custom home inquiry",
+)}&body=${encodeURIComponent("Property address:\nWhat are you planning?\n")}`;
 
 export function generateStaticParams() {
   return getProjects().map((p) => ({ slug: p.slug }));
@@ -18,6 +25,28 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) return { title: "Not found" };
+  if (p.slug === oakvilleHomeSlug) {
+    const title = "Oakville Custom Home | SHAFE Design Studio";
+    return {
+      title: { absolute: title },
+      description: oakvilleHomeDescription,
+      alternates: { canonical: `/projects/${p.slug}` },
+      openGraph: {
+        type: "website",
+        url: `/projects/${p.slug}`,
+        siteName: SITE_NAME,
+        title,
+        description: oakvilleHomeDescription,
+        images: [{ url: p.cover }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description: oakvilleHomeDescription,
+        images: [p.cover],
+      },
+    };
+  }
   const description = `${p.name} — ${p.meta}. Interior design, architecture, and permit drawings by SHAFE Design Studio.`;
   return {
     title: p.title,
@@ -157,6 +186,19 @@ export default async function ProjectPage({
             <p className="mt-3 text-lg text-umber md:text-xl">{project.meta}</p>
           )}
         </Reveal>
+
+        {slug === oakvilleHomeSlug && (
+          <section aria-labelledby="oakville-home-overview" className="mb-10 max-w-3xl border-y border-umber/20 py-7 md:mb-14 md:py-9">
+            <p className="text-xs uppercase tracking-[0.2em] text-umber">Exterior renderings</p>
+            <h2 id="oakville-home-overview" className="mt-2 text-2xl text-ink md:text-3xl">A closer look at the exterior</h2>
+            <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-umber md:text-lg">
+              The rear view shows the home from the backyard. Two front entrance renderings show how different door options change the look of the entry.
+            </p>
+            <a href={oakvilleHomeInquiry} className="mt-5 inline-flex min-h-11 items-center rounded border border-umber/40 px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-cream-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-umber">
+              Ask about a similar project
+            </a>
+          </section>
+        )}
 
         <Gallery images={project.images} alt={project.title} variant={index % 4} />
 
