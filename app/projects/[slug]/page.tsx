@@ -17,6 +17,12 @@ const miltonHomeSlug = "two-storey-custom-home-milton-2026";
 const miltonHomeAlt = "Front exterior rendering of a two-storey custom home in Milton with gabled roofs and a timber-framed entry";
 const miltonHomeDescription =
   "See the proposed exterior of a two-storey custom home in Milton, Ontario. SHAFE Inc. prepared the drawings, and the building permit was issued in 2026.";
+const miltonElevationViews: Record<string, { label: string; alt: string }> = {
+  "01-southwest-front.webp": { label: "Southwest · Front", alt: "Southwest exterior rendering showing the front entry and layered gables" },
+  "02-northeast-rear.webp": { label: "Northeast · Rear walkout", alt: "Northeast exterior rendering showing the rear deck, sloped yard and walkout" },
+  "03-northwest-side.webp": { label: "Northwest · Side", alt: "Northwest exterior rendering showing the overlapping gables and side balconies" },
+  "04-southeast-garage.webp": { label: "Southeast · Garage", alt: "Southeast exterior rendering showing the four garage bays" },
+};
 const miltonHomeInquiry = `mailto:${BUSINESS.email}?subject=${encodeURIComponent(
   "Milton custom home inquiry",
 )}&body=${encodeURIComponent("Property address:\nWhat are you planning?\n")}`;
@@ -237,9 +243,30 @@ export default async function ProjectPage({
               </a>
             </section>
             {project.images.length > 1 && (
-              <div className="mt-10">
-                <Gallery images={project.images.slice(1)} alt={project.title} variant={0} />
-              </div>
+              <section aria-labelledby="milton-elevations" className="mx-auto mt-12 max-w-[1350px] md:mt-16">
+                <h2 id="milton-elevations" className="text-2xl text-ink md:text-3xl">Exterior elevations</h2>
+                <p className="mt-2 text-sm text-umber md:text-base">
+                  Concept renderings based on the permit drawings, not construction photos.
+                </p>
+                <div className="mt-6 grid gap-x-6 gap-y-8 md:grid-cols-2">
+                  {project.images.slice(1).map((src) => {
+                    const view = miltonElevationViews[src.split("/").pop() ?? ""];
+                    return (
+                      <figure key={src}>
+                        <Image
+                          src={src}
+                          alt={view?.alt ?? `${project.name} exterior rendering`}
+                          width={1350}
+                          height={900}
+                          sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1420px) calc((100vw - 88px) / 2), 663px"
+                          className="h-auto w-full rounded-xl"
+                        />
+                        <figcaption className="mt-2 text-sm text-umber">{view?.label ?? "Exterior rendering"}</figcaption>
+                      </figure>
+                    );
+                  })}
+                </div>
+              </section>
             )}
           </>
         ) : (
