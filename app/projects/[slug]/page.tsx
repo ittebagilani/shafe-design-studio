@@ -13,6 +13,14 @@ const oakvilleHomeInquiry = `mailto:${BUSINESS.email}?subject=${encodeURICompone
   "Oakville custom home inquiry",
 )}&body=${encodeURIComponent("Property address:\nWhat are you planning?\n")}`;
 
+const miltonHomeSlug = "two-storey-custom-home-milton-2026";
+const miltonHomeAlt = "Front exterior rendering of a two-storey custom home in Milton with gabled roofs and a timber-framed entry";
+const miltonHomeDescription =
+  "See the proposed exterior of a two-storey custom home in Milton, Ontario. SHAFE Inc. prepared the drawings, and the building permit was issued in 2026.";
+const miltonHomeInquiry = `mailto:${BUSINESS.email}?subject=${encodeURIComponent(
+  "Milton custom home inquiry",
+)}&body=${encodeURIComponent("Property address:\nWhat are you planning?\n")}`;
+
 export function generateStaticParams() {
   return getProjects().map((p) => ({ slug: p.slug }));
 }
@@ -25,24 +33,28 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) return { title: "Not found" };
-  if (p.slug === oakvilleHomeSlug) {
-    const title = "Oakville Custom Home | SHAFE Design Studio";
+  if (p.slug === oakvilleHomeSlug || p.slug === miltonHomeSlug) {
+    const isMilton = p.slug === miltonHomeSlug;
+    const title = isMilton
+      ? "Milton Custom Home, Permit Issued | SHAFE Design Studio"
+      : "Oakville Custom Home | SHAFE Design Studio";
+    const description = isMilton ? miltonHomeDescription : oakvilleHomeDescription;
     return {
       title: { absolute: title },
-      description: oakvilleHomeDescription,
+      description,
       alternates: { canonical: `/projects/${p.slug}` },
       openGraph: {
         type: "website",
         url: `/projects/${p.slug}`,
         siteName: SITE_NAME,
         title,
-        description: oakvilleHomeDescription,
+        description,
         images: [{ url: p.cover }],
       },
       twitter: {
         card: "summary_large_image",
         title,
-        description: oakvilleHomeDescription,
+        description,
         images: [p.cover],
       },
     };
@@ -200,7 +212,39 @@ export default async function ProjectPage({
           </section>
         )}
 
-        <Gallery images={project.images} alt={project.title} variant={index % 4} />
+        {slug === miltonHomeSlug ? (
+          <>
+            <figure className="mx-auto max-w-[1350px]">
+              <Image
+                src={project.cover}
+                alt={miltonHomeAlt}
+                width={1350}
+                height={753}
+                sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1420px) calc(100vw - 64px), 1350px"
+                className="h-auto w-full rounded-xl"
+                priority
+              />
+              <figcaption className="mt-3 text-sm text-umber">Front exterior rendering, not a construction photo.</figcaption>
+            </figure>
+            <section aria-labelledby="milton-home-overview" className="mx-auto mt-10 max-w-[1350px] border-y border-umber/20 py-7 md:py-9">
+              <p className="text-xs uppercase tracking-[0.2em] text-umber">Building permit issued · 2026</p>
+              <h2 id="milton-home-overview" className="mt-2 text-2xl text-ink md:text-3xl">A two-storey home in Milton</h2>
+              <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-umber md:text-lg">
+                SHAFE Inc. prepared the permit drawings for a two-storey single-family home with an unfinished basement. The front rendering shows layered gables, stone cladding and a sheltered entry.
+              </p>
+              <a href={miltonHomeInquiry} className="mt-5 inline-flex min-h-11 items-center rounded border border-umber/40 px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-cream-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-umber">
+                Ask about a similar project
+              </a>
+            </section>
+            {project.images.length > 1 && (
+              <div className="mt-10">
+                <Gallery images={project.images.slice(1)} alt={project.title} variant={0} />
+              </div>
+            )}
+          </>
+        ) : (
+          <Gallery images={project.images} alt={project.title} variant={index % 4} />
+        )}
 
         <div className="mt-20 flex items-center justify-between border-t border-umber/15 pt-8">
           <span className="text-xs uppercase tracking-[0.2em] text-umber">Next project</span>
