@@ -1,3 +1,4 @@
+import { services } from "../../lib/services";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -65,12 +66,14 @@ export async function generateMetadata({
       },
     };
   }
-  const description = `${p.name} — ${p.meta}. Interior design, architecture, and permit drawings by SHAFE Design Studio.`;
+  const description = p.slug === "additional-residential-unit-aru-mississauga-august-2024"
+    ? "Explore a Mississauga additional residential unit and learn what to bring to a basement apartment design consultation with SHAFE Design Studio."
+    : `Explore ${p.title} in the SHAFE Design Studio building design portfolio.`;
   return {
     title: p.title,
     description,
     alternates: { canonical: `/projects/${p.slug}` },
-    openGraph: { type: "website", title: p.title, description, images: [{ url: p.cover }] },
+    openGraph: { type: "website", url: `/projects/${p.slug}`, title: p.title, description, siteName: SITE_NAME, images: [{ url: p.cover }] },
   };
 }
 
@@ -179,6 +182,7 @@ export default async function ProjectPage({
   const index = all.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
   const project = all[index];
+  const service = services.find((s) => s.projects.includes(slug));
   const next = all[(index + 1) % all.length];
 
   const breadcrumbs = breadcrumbJsonLd([
@@ -204,6 +208,21 @@ export default async function ProjectPage({
             <p className="mt-3 text-lg text-umber md:text-xl">{project.meta}</p>
           )}
         </Reveal>
+
+        {service && (
+          <div className="mb-10 max-w-2xl text-umber">
+            {slug === "additional-residential-unit-aru-mississauga-august-2024" && (
+              <p className="mb-4 leading-relaxed">
+                Planning an additional residential unit in Mississauga? As you review this gallery,
+                consider how a second household would enter your property and which spaces would be shared.
+                Bring photos of the entrance and a floor plan, if available, to your first call.
+              </p>
+            )}
+            <Link className="inline-block py-2 underline underline-offset-4" href={`/services/${service.slug}`}>
+              {service.name} and consultation details
+            </Link>
+          </div>
+        )}
 
         {slug === oakvilleHomeSlug && (
           <section aria-labelledby="oakville-home-overview" className="mb-10 max-w-3xl border-y border-umber/20 py-7 md:mb-14 md:py-9">

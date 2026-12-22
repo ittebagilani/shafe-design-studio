@@ -8,11 +8,7 @@ import { Municipalities } from "./components/Municipalities";
 import { Faq } from "./components/Faq";
 import { ContactCta } from "./components/ContactCta";
 import { getFeatured, getProjects } from "./lib/portfolio";
-import { SITE_NAME, SITE_URL } from "./lib/site";
-
-const homeTitle = "SHAFE Design Studio | Oakville Building Designer & Permit Drawings";
-const homeDescription =
-  "SHAFE Design Studio is an Oakville building designer offering interior design and permit drawings for custom homes, additions, and legal basement suites.";
+import { SITE_NAME, SITE_URL, SITE_TITLE as homeTitle, SITE_DESCRIPTION as homeDescription } from "./lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: homeTitle },

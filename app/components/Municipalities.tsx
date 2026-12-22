@@ -3,21 +3,16 @@
 import { motion } from "motion/react";
 import { Reveal } from "./Reveal";
 
-const places = [
-  "Oakville",
-  "Burlington",
-  "Milton",
-  "Peterborough",
-  "Mississauga",
-  "Hamilton",
-];
+import { BUSINESS } from "../lib/site";
+
+const places = BUSINESS.municipalities;
 
 export function Municipalities() {
   return (
     <section className="mx-auto max-w-[1600px] px-6 py-24 md:px-10 md:py-32">
       <Reveal>
         <p className="text-xs uppercase tracking-[0.3em] text-clay">
-          Where we build
+          Where we work
         </p>
         <h2 className="mt-4 max-w-2xl text-4xl leading-[1.05] text-ink md:text-5xl">
           Municipalities we work with

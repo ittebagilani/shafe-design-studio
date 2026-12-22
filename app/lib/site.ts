@@ -1,11 +1,11 @@
 // Single source of truth for business facts used across metadata, JSON-LD,
 // sitemap, and OG images — so they can't drift out of sync with each other.
 
-export const SITE_URL = "https://shafedesign.studio";
+export const SITE_URL = "https://www.shafedesign.studio";
 export const SITE_NAME = "SHAFE Design Studio";
-export const SITE_TITLE = "SHAFE Design Studio — Interior Design, Architecture & Permits";
+export const SITE_TITLE = "SHAFE Design Studio | Oakville Building Designer & Permit Drawings";
 export const SITE_DESCRIPTION =
-  "SHAFE Design Studio is an Ontario architecture and interior design practice handling custom homes, additions, legal basement suites (ARUs), and permit drawings — from first sketch to final approval.";
+  "SHAFE Design Studio is an Oakville building designer offering interior design and permit drawings for custom homes, additions, and basement apartments.";
 
 export const BUSINESS = {
   email: "info@shafeinc.com",
@@ -17,7 +17,7 @@ export const BUSINESS = {
     addressCountry: "CA",
   },
   instagram: "https://www.instagram.com/shafe.inc/",
-  municipalities: ["Oakville", "Burlington", "Milton", "Peterborough", "Mississauga", "Hamilton"],
+  municipalities: ["Oakville", "Burlington", "Milton", "Brampton", "Peterborough", "Mississauga", "Hamilton"],
 };
 
 // So Google can render the "Home > Projects > X" trail in search results
