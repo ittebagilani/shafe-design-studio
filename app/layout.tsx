@@ -4,6 +4,7 @@ import { SmoothScroll } from "./components/SmoothScroll";
 import { Nav } from "./components/Nav";
 import { SiteFooter } from "./components/SiteFooter";
 import { BUSINESS, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "./lib/site";
+import { services } from "./lib/services";
 import "./globals.css";
 
 const ebGaramond = EB_Garamond({
@@ -21,7 +22,7 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: SITE_TITLE, template: "%s — SHAFE" },
+  title: { default: SITE_TITLE, template: `%s — ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
   openGraph: {
@@ -46,7 +47,13 @@ export const metadata: Metadata = {
 // prose — what the firm is, where it is, and where it works.
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "Architect"],
+  "@type": "LocalBusiness",
+  "@id": SITE_URL + "/#studio",
+  description: SITE_DESCRIPTION,
+  makesOffer: services.map(({ slug, name }) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name, url: SITE_URL + "/services/" + slug },
+  })),
   name: SITE_NAME,
   url: SITE_URL,
   image: `${SITE_URL}/opengraph-image`,

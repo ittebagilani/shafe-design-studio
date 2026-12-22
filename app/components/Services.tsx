@@ -1,26 +1,31 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "motion/react";
 import { Reveal } from "./Reveal";
 
 const core = [
   {
     no: "01",
+    slug: "custom-homes",
     name: "Custom Home Design",
     copy: "Custom home design tailored to how you live.",
   },
   {
     no: "02",
+    slug: "development-feasibility",
     name: "Development",
     copy: "End-to-end services across residential and commercial projects, keeping every requirement aligned to the overall vision.",
   },
   {
     no: "03",
+    slug: "basement-apartments",
     name: "Basements & Apartments",
-    copy: "Legal basement units and secondary suites built to your needs and to each municipality's guidelines — space used to its fullest.",
+    copy: "Layouts and permit drawings for basement apartments and additional residential units in Peel and Halton.",
   },
   {
     no: "04",
+    slug: "home-additions",
     name: "Residential Additions",
     copy: "Expert guidance on purpose-built additions and second-storey extensions, planned to make the most of the space you already have.",
   },
@@ -65,6 +70,9 @@ export function Services() {
                 <p className="mt-4 max-w-sm text-sm leading-relaxed text-umber/80">
                   {s.copy}
                 </p>
+                <Link href={`/services/${s.slug}`} className="mt-4 inline-block py-2 text-sm text-ink underline underline-offset-4">
+                  Explore {s.name}
+                </Link>
               </div>
             </Reveal>
           ))}
