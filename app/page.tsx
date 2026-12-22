@@ -12,6 +12,7 @@ import { SITE_NAME, SITE_URL, SITE_TITLE as homeTitle, SITE_DESCRIPTION as homeD
 
 export const metadata: Metadata = {
   title: { absolute: homeTitle },
+  verification: { google: "5kvKBGoeX43fM6NizpT-CEXqS-_TqX2rHc9YeteTc_Y" },
   description: homeDescription,
   openGraph: {
     type: "website",
