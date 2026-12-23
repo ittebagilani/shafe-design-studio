@@ -37,7 +37,7 @@ export default function Home() {
   return (
     <div className="grain relative overflow-x-clip bg-cream">
       <main>
-        <Hero slides={featured} />
+        <Hero projects={[...featured, ...projects.filter((p) => !featured.includes(p))]} />
         <FeaturedWorks projects={projects} />
         <WorkSpans images={featured.map((p) => p.cover)} />
         <Services />

@@ -13,12 +13,12 @@ export function FeaturedWorks({ projects }: { projects: Project[] }) {
     >
       <Reveal>
         <h2 className="mb-8 text-4xl text-ink md:text-5xl">
-          Featured Works
+          All Projects
         </h2>
       </Reveal>
 
       <div className="columns-1 gap-2 sm:columns-2 lg:columns-3">
-        {projects.slice(0, 9).map((p, i) => (
+        {projects.map((p, i) => (
           <ProjectCard key={p.slug} p={p} index={i} />
         ))}
       </div>
