@@ -2,7 +2,6 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useLenis } from "lenis/react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -85,18 +84,12 @@ export function Nav() {
         <Link
           href={resolve("/")}
           aria-label="SHAFE Design Studio, home"
-          className="flex items-center"
+          className={`flex h-9 shrink-0 flex-col items-start justify-center whitespace-nowrap font-display leading-none transition-colors duration-500 md:h-10 lg:flex-row lg:items-center lg:gap-[0.4em] lg:text-[25px] lg:[&>span]:tracking-[0.08em] ${
+            dark ? "text-white" : "text-[#3b322a]"
+          }`}
         >
-          <Image
-            src="/images/logo/shafe-logo.png"
-            alt="SHAFE Design Studio"
-            width={320}
-            height={78}
-            priority
-            className={`h-9 w-auto transition-[filter] duration-500 md:h-10 ${
-              dark ? "brightness-0 invert" : ""
-            }`}
-          />
+          <span className="max-lg:text-[18px] max-lg:tracking-[0.12em]">SHAFE</span>
+          <span className="max-lg:text-[10px] max-lg:tracking-[0.13em]">DESIGN STUDIO</span>
         </Link>
 
         <div className="flex items-center gap-2">
