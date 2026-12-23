@@ -1,3 +1,4 @@
+import { Analytics } from "./components/Analytics";
 import type { Metadata } from "next";
 import { EB_Garamond, Space_Grotesk } from "next/font/google";
 import { SmoothScroll } from "./components/SmoothScroll";
@@ -84,6 +85,7 @@ export default function RootLayout({
           {children}
           <SiteFooter />
         </SmoothScroll>
+        <Analytics />
       </body>
     </html>
   );

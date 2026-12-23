@@ -1,3 +1,4 @@
+import { AnalyticsSettings } from "./Analytics";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -54,6 +55,7 @@ export function Footer({ showMap = false }: { showMap?: boolean }) {
           </div>
         </div>
         <div className="mt-10 flex flex-col items-center gap-4 text-center text-xs uppercase tracking-[0.15em] text-cream/50">
+          <AnalyticsSettings />
           <span>© {new Date().getFullYear()} SHAFE Design Studio</span>
         </div>
       </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { AnalyticsSettings, recordConsultation } from "../components/Analytics";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { getBookedSlots, submitBooking, type BookingState } from "./actions";
@@ -133,6 +134,15 @@ const SLOTS = [
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 export function BookingForm() {
+  return (
+    <>
+      <BookingSteps />
+      <div className="py-5 text-center"><AnalyticsSettings /></div>
+    </>
+  );
+}
+
+function BookingSteps() {
   const [state, action, pending] = useActionState<BookingState, FormData>(
     submitBooking,
     { ok: false },
@@ -188,6 +198,14 @@ export function BookingForm() {
       sections.current[i + 1]?.scrollIntoView({ behavior: "smooth" });
     });
   }
+
+  const reported = useRef(false);
+  useEffect(() => {
+    if (state.ok && !reported.current) {
+      reported.current = true;
+      recordConsultation();
+    }
+  }, [state.ok]);
 
   if (state.ok) {
     return (
