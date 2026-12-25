@@ -4,8 +4,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const id = "G-HVZLM3L1QE";
+const adsId = "AW-18656843634";
 const key = "shafe-analytics";
-type Choice = "allow" | "decline";
+// Existing "allow" choices cover Analytics only.
+const choices = { decline: "Decline", allow: "Analytics only", both: "Allow both" } as const;
+type Choice = keyof typeof choices;
 
 declare global {
   interface Window {
@@ -15,15 +18,21 @@ declare global {
   }
 }
 
-function init() {
+function consent(analytics: boolean, ads: boolean) {
+  return {
+    analytics_storage: analytics ? "granted" : "denied",
+    ad_storage: ads ? "granted" : "denied",
+    ad_user_data: ads ? "granted" : "denied",
+    ad_personalization: "denied",
+  };
+}
+
+function init(ads: boolean) {
   window.dataLayer ||= [];
   window.gtag = function () {
     window.dataLayer!.push(arguments);
   };
-  window.gtag("consent", "default", {
-    analytics_storage: "granted", ad_storage: "denied",
-    ad_user_data: "denied", ad_personalization: "denied",
-  });
+  window.gtag("consent", "default", consent(true, ads));
   window.gtag("js", new Date());
   window.gtag("config", id, {
     send_page_view: false, allow_google_signals: false,
@@ -31,7 +40,7 @@ function init() {
   });
   const script = document.createElement("script");
   script.async = true;
-  script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+  script.src = "https://www.googletagmanager.com/gtag/js?id=" + (ads ? adsId : id);
   script.referrerPolicy = "origin";
   document.head.appendChild(script);
 }
@@ -66,13 +75,15 @@ export function Analytics() {
   const path = usePathname();
   const [choice, setChoice] = useState<Choice>();
   const [open, setOpen] = useState(false);
+  const lastConsent = useRef<Choice | undefined>(undefined);
+  const adsConfigured = useRef(false);
   const previous = useRef("");
   const enabled = path !== "/admin" && !path.startsWith("/admin/");
 
   useEffect(() => {
     let saved: string | null = null;
     try { saved = localStorage.getItem(key); } catch {}
-    if (saved === "allow" || saved === "decline") setChoice(saved);
+    if (saved === "allow" || saved === "decline" || saved === "both") setChoice(saved);
     else setOpen(true);
     const show = () => setOpen(true);
     window.addEventListener(key, show);
@@ -80,13 +91,27 @@ export function Analytics() {
   }, []);
 
   useEffect(() => {
-    if (!enabled || choice !== "allow") {
+    const analytics = enabled && (choice === "allow" || choice === "both");
+    const ads = enabled && choice === "both";
+    const current = enabled ? choice : "decline";
+    if (window.gtag && current !== lastConsent.current) {
+      window.gtag("consent", "update", consent(analytics, ads));
+    }
+    lastConsent.current = current;
+    if (!analytics) {
       window["ga-disable-G-HVZLM3L1QE"] = true;
       previous.current = "";
       return;
     }
     window["ga-disable-G-HVZLM3L1QE"] = false;
-    if (!window.gtag) init();
+    if (!window.gtag) init(ads);
+    if (ads && !adsConfigured.current) {
+      window.gtag?.("config", adsId, {
+        page_location: pageLocation(), page_referrer: "",
+        allow_ad_personalization_signals: false,
+      });
+      adsConfigured.current = true;
+    }
     if (previous.current === path) return;
     let referrer = "";
     try { referrer = new URL(document.referrer).origin; } catch {}
@@ -99,17 +124,14 @@ export function Analytics() {
 
   function choose(value: Choice) {
     try { localStorage.setItem(key, value); } catch {}
-    if (value === "decline" && window.gtag) {
-      window["ga-disable-G-HVZLM3L1QE"] = true;
-      window.gtag("consent", "update", { analytics_storage: "denied" });
-      for (const name of ["_ga", "_ga_HVZLM3L1QE"]) {
+    if (value !== "both" && (choice === "both" || value === "decline")) {
+      const names = document.cookie.split(";").map(pair => pair.split("=")[0].trim());
+      for (const name of names) {
+        if (!/^_gcl_/.test(name) && !(value === "decline" && /^_ga($|_)/.test(name))) continue;
         for (const domain of ["", "; Domain=shafedesign.studio"]) {
           document.cookie = name + "=; Max-Age=0; Path=/" + domain;
         }
       }
-    } else if (value === "allow" && window.gtag) {
-      window["ga-disable-G-HVZLM3L1QE"] = false;
-      window.gtag("consent", "update", { analytics_storage: "granted" });
     }
     setChoice(value);
     setOpen(false);
@@ -119,15 +141,16 @@ export function Analytics() {
   return (
     <aside aria-label="Analytics cookies" className="fixed inset-x-4 bottom-4 z-[90] mx-auto flex max-w-3xl flex-wrap items-center gap-4 rounded-xl border border-umber/20 bg-cream p-5 text-sm text-ink shadow-lg md:bottom-6">
       <p className="flex-1 basis-[300px]">
-        May we use Google Analytics cookies to measure visits and consultation requests?
+        Google Analytics measures visits and consultation requests. Google Ads measures
+        which ads bring visitors here. May we use cookies for these purposes?
         You can change your choice in Cookie settings.{" "}
         <a className="underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">How Google uses data</a>
       </p>
-      <div className="flex gap-3">
-        {(["decline", "allow"] as const).map(value => (
+      <div className="flex flex-wrap gap-2">
+        {(Object.keys(choices) as Choice[]).map(value => (
           <button key={value} type="button" onClick={() => choose(value)}
-            className="rounded-lg border border-ink px-5 py-3 capitalize hover:bg-ink hover:text-cream">
-            {value}
+            className="rounded-lg border border-ink px-3 py-3 hover:bg-ink hover:text-cream">
+            {choices[value]}
           </button>
         ))}
       </div>
